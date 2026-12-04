@@ -1,6 +1,6 @@
 # 60-second demo
 
-A scripted walk-through of one rule being enforced with the `strspc` CLI. Every step runs for real, and the script fails if the rewrite is not rejected. The timings below are CLI time only.
+A scripted walk-through of one rule being enforced with the `strspc` CLI. Every step runs for real, and the script fails if the rewrite is not rejected. The timings below are script wall time (strspc, git, sed and the timer), not strspc alone.
 
 ## What it shows
 
@@ -19,7 +19,7 @@ From the root of this repository:
 bash 60-second/run.sh
 ```
 
-Requires `strspc` on the PATH (the install is not part of the demo), `git`, `perl`, `awk`, and network access the first time. `strspc realm init` downloads the core schemas from GitHub and keeps them in a local cache. After that the demo also runs offline: `realm init` falls back to the newest cached release and prints a warning ([an offline run log](runs/v1.52.0-offline.log)). This was fixed in [v1.46.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.46.0) for [SteerSpec/strspc-CLI#367](https://github.com/SteerSpec/strspc-CLI/issues/367). When online, `realm init` asks GitHub for the latest core release. No API key is needed.
+Requires `strspc` on the PATH (the install is not part of the demo), `git`, `sed`, `perl`, `awk`, and network access the first time. `strspc realm init` downloads the core schemas from GitHub and keeps them in a local cache. After that the demo also runs offline ([an offline run log](runs/v1.52.0-offline.log)): `realm init` falls back to the newest cached release and prints a warning. The offline fallback was added in [SteerSpec/strspc-CLI#367](https://github.com/SteerSpec/strspc-CLI/issues/367) ([commit](https://github.com/SteerSpec/strspc-CLI/commit/e4c56c81d146d8005e1c1de82742b708b917b2fe)). When online, `realm init` [asks GitHub for the latest core release](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go). No API key is needed.
 
 The script works in a temporary directory that it removes on exit, prints every command with its exit code and elapsed seconds, and prints the total.
 
@@ -36,7 +36,7 @@ Scenario: strspc from the Homebrew cask (already installed), macOS on Apple sili
 
 All runs exited 0. The slowest single step was `strspc realm init`: 0.37 s in run 1 and 0.18 s in runs 2 and 3. The network-blocked run went through an unreachable proxy, `realm init` took 0.02 s and used the cached schemas. The recording, [`60s.cast`](60s.cast), is a separate run right after the table runs (total 0.44 s).
 
-These figures are CLI time only. They exclude the human's time: typing, and finding these nine commands. `strspc --help` lists this path under "Author a rule and see it enforced (no API key needed)", and `rule add` and `rule promote` print the next step. How long a newcomer takes is not measured. One machine and one scenario were measured; other machines, networks and cold caches may differ.
+These figures are script wall time only. They exclude the human's time: typing, and finding these nine commands. [`strspc --help` lists this path](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/root.go) under "Author a rule and see it enforced (no API key needed)", and `rule add` and `rule promote` [print the next step](runs/v1.52.0-run2.log). How long a newcomer takes is not measured. One machine and one scenario were measured; other machines, networks and cold caches may differ.
 
 ## Record it
 
@@ -46,8 +46,8 @@ Recordings use asciinema 3.x:
 asciinema rec --overwrite --command "bash 60-second/run.sh" 60-second/60s.cast
 ```
 
-Without a TTY, asciinema 3.x records in headless mode, which was enough for this script. Inspect the `.cast` file for home directory paths, usernames, machine names and tokens before committing it. Play it back with `asciinema play 60-second/60s.cast`.
+Inspect the `.cast` file for home directory paths, usernames, machine names and tokens before committing it. Play it back with `asciinema play 60-second/60s.cast`.
 
 ## Re-run on each CLI release
 
-Run `bash 60-second/run.sh` after each strspc release, add the new version to the table, and treat a failing run as making any claim built on it stale. The `demos` workflow in this repository also runs the script against the latest release on every pull request.
+Run `bash 60-second/run.sh` after each strspc release, add the new version to the table, and treat a failing run as making any claim built on it stale. The [`demos` workflow](../.github/workflows/demos.yml) in this repository also runs the script against the latest release on every pull request, on demand and weekly, so a new release is picked up without a pull request.

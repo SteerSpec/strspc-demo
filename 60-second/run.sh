@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 60-second demo: author a rule, publish it, try to rewrite it, watch strspc reject the edit.
-# Needs: strspc already installed (the install is not part of the demo), git, perl, awk, and network access the first time.
-# strspc realm init caches the schemas it downloads from GitHub; later runs also work offline (SteerSpec/strspc-CLI#367). Times are CLI time only: no strspc install, no human typing or command discovery.
+# Needs: strspc already installed (the install is not part of the demo), git, sed, perl, awk, and network access the first time.
+# strspc realm init caches the schemas it downloads from GitHub; later runs also work offline (SteerSpec/strspc-CLI#367). Times are script wall time (strspc, git, sed and the timer): no strspc install, no human typing or command discovery.
 set -euo pipefail
 
 now() { perl -MTime::HiRes=time -e 'printf "%.3f\n", time'; }
@@ -19,8 +19,8 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 TOTAL_START="$(now)"
 STEP=0
 
-# step "<label>" cmd...   -> runs cmd, must exit 0
-# expect_fail "<label>" cmd... -> runs cmd, must exit non-zero; success is a demo failure
+# run ok "<label>" cmd...   -> runs cmd, must exit 0
+# run fail "<label>" cmd... -> runs cmd, must exit non-zero; success is a demo failure
 run() {
   local mode="$1" label="$2"; shift 2
   STEP=$((STEP + 1))
