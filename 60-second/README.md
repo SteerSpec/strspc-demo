@@ -9,7 +9,7 @@ A scripted walk-through of one rule being enforced with the `strspc` CLI. Every 
 3. Rewrite the Published rule body.
 4. Run `strspc diff DEMO.json --base HEAD`. The CLI exits 1 and reports `RD002: rule body is immutable in state "P": supersede the rule to change its body`, together with three bookkeeping errors (RD007, RD009, RD008), because the hand edit did not update the version, timestamp or hash ([a run log](runs/v1.52.0-run2.log)).
 
-The script exits 0 only if all nine steps behave as expected, including the rejection in the last step. A passing run therefore shows the enforcement happened.
+The [script](run.sh) exits 0 only if all nine steps behave as expected, including the rejection in the last step. A passing run therefore shows the enforcement happened.
 
 ## Run it
 
@@ -19,7 +19,7 @@ From the root of this repository:
 bash 60-second/run.sh
 ```
 
-Requires `strspc` on the PATH (the install is not part of the demo), `git`, `sed`, `perl`, `awk`, and network access the first time. `strspc realm init` downloads the core schemas from GitHub and keeps them in a local cache. After that the demo also runs offline ([an offline run log](runs/v1.52.0-offline.log)): `realm init` falls back to the newest cached release and prints a warning. The offline fallback was added in [SteerSpec/strspc-CLI#367](https://github.com/SteerSpec/strspc-CLI/issues/367) ([commit](https://github.com/SteerSpec/strspc-CLI/commit/e4c56c81d146d8005e1c1de82742b708b917b2fe)). When online, `realm init` [asks GitHub for the latest core release](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go). No API key is needed.
+Requires `strspc` on the PATH (the install is not part of the demo), `git`, `sed`, `perl`, `awk`, and network access the first time. `strspc realm init` downloads the core schemas from GitHub and keeps them in a local cache. After that the demo also runs offline ([an offline run log](runs/v1.52.0-offline.log)): `realm init` falls back to the newest cached release and prints a warning. The offline fallback was added for [SteerSpec/strspc-CLI#367](https://github.com/SteerSpec/strspc-CLI/issues/367) in [#389](https://github.com/SteerSpec/strspc-CLI/pull/389) ([commit](https://github.com/SteerSpec/strspc-CLI/commit/e4c56c81d146d8005e1c1de82742b708b917b2fe)). When online, `realm init` [asks GitHub for the latest core release](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go). No API key is needed.
 
 The script works in a temporary directory that it removes on exit, prints every command with its exit code and elapsed seconds, and prints the total.
 
@@ -50,4 +50,4 @@ Inspect the `.cast` file for home directory paths, usernames, machine names and 
 
 ## Re-run on each CLI release
 
-Run `bash 60-second/run.sh` after each strspc release, add the new version to the table, and treat a failing run as making any claim built on it stale. The [`demos` workflow](../.github/workflows/demos.yml) in this repository also runs the script against the latest release on every pull request, on demand and weekly, so a new release is picked up without a pull request.
+Run `bash 60-second/run.sh` after each strspc release, add the new version to the table, and treat a failing run as making any claim built on it stale. The [`demos` workflow](../.github/workflows/demos.yml) in this repository also runs the script against the latest release on every pull request, on demand and weekly, so a new release is picked up without a pull request. CI passes a GitHub token only to avoid shared-runner rate limits; the demo itself needs no API key.

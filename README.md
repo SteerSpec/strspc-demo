@@ -16,7 +16,7 @@
 
 </div>
 
-Every demo prints real command output, and its recorded runs are kept in `runs/`. Each demo is a script that makes and removes its own temporary directory and exits 0 only if every step behaved as expected, including steps that must be rejected.
+Every demo prints real command output, and its recorded runs are kept in a `runs/` directory beside the script. Each demo is a script that makes and removes its own temporary directory and exits 0 only if [every step behaved as expected](60-second/run.sh), including steps that must be rejected.
 
 ## Demos
 
@@ -30,13 +30,13 @@ Requires `strspc` already installed. Each demo lists any other tools it needs. T
 bash 60-second/run.sh
 ```
 
-Every demo lives in its own directory with a `run.sh`, a `README.md` and the logs of recorded runs in `runs/`. The [`demos` workflow](.github/workflows/demos.yml) runs every `*/run.sh` against the latest strspc release on each pull request, on demand and weekly.
+Every demo lives in its own directory with a `run.sh`, a `README.md` and the logs of recorded runs in `runs/`. The [`demos` workflow](.github/workflows/demos.yml) runs every `*/run.sh` against the latest strspc release on each pull request, on demand and weekly. CI passes a GitHub token only to avoid shared-runner rate limits; the demo itself needs no API key.
 
 ## Where to go
 
 | If you want to | Go to |
 | --- | --- |
-| See a rule enforced in under a minute | [60-second demo](60-second/) |
+| Run the 60-second demo | [60-second demo](60-second/) |
 | Read the measured timings and their limits | [Measured timings](60-second/README.md#measured-timings) |
 | Re-run a demo after a new strspc release | [Re-run on each CLI release](60-second/README.md#re-run-on-each-cli-release) |
 | Report a vulnerability | [Security](#security) |
@@ -49,8 +49,8 @@ The copyright holder is named in [NOTICE](NOTICE).
 
 ## Security
 
-To report a security issue privately, email <security@steerspec.dev> and do not open a public issue. See
-[SECURITY.md](SECURITY.md) for what to include and the response timeline.
+To report a security issue privately, use [GitHub private vulnerability reporting](https://github.com/SteerSpec/strspc-demo/security/advisories/new) and do not open a public issue. See
+[SECURITY.md](SECURITY.md) and the [organization security policy](https://github.com/SteerSpec/.github/blob/b19a02f0811ec833b80e03d777484e5bd024adc1/SECURITY.md) for what to include and what happens next.
 
 ## Community
 
