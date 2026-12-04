@@ -30,7 +30,7 @@ Requires `strspc` already installed. Each demo lists any other tools it needs. T
 bash 60-second/run.sh
 ```
 
-Every demo lives in its own directory with a `run.sh`, a `README.md` and the logs of recorded runs in `runs/`. The [`demos` workflow](.github/workflows/demos.yml) runs every `*/run.sh` against the latest strspc release on each pull request, on demand and weekly. CI passes a GitHub token only to avoid shared-runner rate limits; the demo itself needs no API key.
+Every demo lives in its own directory with a `run.sh`, a `README.md` and the logs of recorded runs in `runs/`. The [`demos` workflow](.github/workflows/demos.yml) runs every `*/run.sh` against the latest strspc release on each pull request, on demand and weekly. CI passes its read-only GitHub token to the install step, so the `gh` CLI can download strspc, and to the demo step, where `strspc realm init` uses it, when set, to avoid shared-runner rate limits ([token lookup](https://github.com/SteerSpec/strspc-manager/blob/v1.66.0/src/remote/github.go)); the demo itself needs no API key.
 
 ## Where to go
 

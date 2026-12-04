@@ -5,7 +5,7 @@ This repository follows the SteerSpec organization's
 
 ## Supported versions
 
-`strspc-demo` has no release yet. Once it has, security fixes are applied to the latest release only.
+`strspc-demo` has no release yet. Once it has, only the latest release of a given major line receives security fixes.
 
 ## Reporting a vulnerability
 
