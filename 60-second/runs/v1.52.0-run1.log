@@ -1,0 +1,73 @@
+strspc 1.52.0 - 60-second demo
+
+[1] Create a git repo
+$ git init -q -b main 
+    (exit 0, 0.02s)
+
+[2] Create a realm
+$ strspc realm init --id com.example.demo --title Demo\ realm --dir . 
+Initialized Realm "com.example.demo" in .
+  Depends on dev.steerspec.core 1.30.0, whose schemas are in _schema/ (RLM-031)
+
+Next steps:
+  1. Add entities: strspc realm add MYENTITY --title "My Entity" --dir .
+  2. Validate: strspc realm validate --dir .
+  3. Reference from config: source: ./ in .strspc/config.yaml
+
+Reference: https://github.com/SteerSpec/strspc-CLI#readme
+    (exit 0, 0.37s)
+
+[3] Add an entity
+$ strspc realm add DEMO --title Demo\ entity --dir . 
+Created entity "DEMO" (Demo entity) in DEMO.json
+
+Next steps:
+  1. Add rules: strspc rule add DEMO --body "..." --added-by "github:<login>" --dir .
+  2. Validate: strspc realm validate --dir .
+    (exit 0, 0.03s)
+
+[4] Add a draft rule
+$ strspc rule add DEMO --body The\ system\ MUST\ log\ every\ login\ attempt. --added-by github:demo --dir . 
+Added rule DEMO-001 (Draft, revision 0)
+  Entity version: 0.1.0 → 0.1.1
+
+Next steps:
+  1. Publish it once its text is final: strspc rule promote DEMO-001 --dir .
+    (exit 0, 0.02s)
+
+[5] Publish the rule
+$ strspc rule promote DEMO-001 --dir . 
+Promoted rule DEMO-001: Draft → Published
+  Entity version: 0.1.1 → 0.2.0
+
+Next steps:
+  1. Commit the change: git add . && git commit -m 'Publish DEMO-001'
+  2. After the next edit, see the Published rule protected: strspc diff . --base HEAD
+    (exit 0, 0.02s)
+
+[6] Validate the realm
+$ strspc realm validate . 
+No errors or warnings found
+    (exit 0, 0.03s)
+
+[7] Commit the published rule
+$ sh -c git\ add\ -A\ \&\&\ git\ commit\ -qm\ \"publish\ DEMO-001\" 
+    (exit 0, 0.04s)
+
+[8] Rewrite the published rule body
+$ sed -i.bak s/MUST\ log\ every\ login\ attempt/MAY\ log\ some\ login\ attempts/ DEMO.json 
+    (exit 0, 0.01s)
+
+[9] Check the change against the base commit (must be rejected)
+$ strspc diff DEMO.json --base HEAD 
+[error] RD002: rule body is immutable in state "P": supersede the rule to change its body (DEMO.json: DEMO/DEMO-001)
+[error] RD007: rule_set.version must be a valid semver and strictly higher than "0.2.0", got "0.2.0" (DEMO.json: DEMO/rule_set.version)
+[error] RD009: rule_set.timestamp must be updated (DEMO.json: DEMO/rule_set.timestamp)
+[error] RD008: rule_set.hash mismatch: computed "blake3:91df70faaee8454f6c0ce97609c3fa7f9442282c306493d459e28887a94ef95f", file has "blake3:183a77d507d7e8dfb5f8740522846f0897749c0342049829a02b262f39d241bf" (DEMO.json: DEMO/rule_set.hash)
+
+4 error(s), 0 warning(s)
+Error: diff found 4 error(s)
+    (exit 1, 0.05s)
+    expected rejection RD002 (published rule body is immutable) seen
+
+All 9 steps behaved as expected. Total: 0.66s (excludes the strspc install)

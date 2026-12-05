@@ -1,0 +1,53 @@
+name: demos
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  run-demos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the latest strspc release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(gh release view --repo SteerSpec/strspc-CLI --json tagName --jq .tagName)"
+          version="${version#v}"
+          dl="$(mktemp -d)"
+          gh release download "v${version}" --repo SteerSpec/strspc-CLI \
+            --pattern "strspc-CLI_${version}_linux_amd64.tar.gz" \
+            --pattern "strspc-CLI_${version}_checksums.txt" \
+            --dir "$dl"
+          (cd "$dl" && sha256sum -c --ignore-missing "strspc-CLI_${version}_checksums.txt")
+          mkdir -p "$HOME/bin"
+          tar -xzf "$dl/strspc-CLI_${version}_linux_amd64.tar.gz" -C "$HOME/bin" strspc
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Show the strspc version
+        run: strspc version
+
+      - name: Run every demo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          demos=(*/run.sh)
+          [ "${#demos[@]}" -gt 0 ] || { echo "no demos found" >&2; exit 1; }
+          for script in "${demos[@]}"; do
+            d="$(dirname "$script")"
+            echo "::group::$d"
+            bash "$d/run.sh"
+            echo "::endgroup::"
+          done
