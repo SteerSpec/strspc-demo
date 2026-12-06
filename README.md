@@ -9,6 +9,7 @@
 <!-- markdownlint-disable MD013 -->
 [![CI](https://github.com/SteerSpec/strspc-demo/actions/workflows/demos.yml/badge.svg)](https://github.com/SteerSpec/strspc-demo/actions/workflows/demos.yml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-161B22?labelColor=161B22)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/SteerSpec/strspc-demo?color=161B22&labelColor=161B22)](https://github.com/SteerSpec/strspc-demo/releases)
 <!-- markdownlint-enable MD013 -->
 
 [Demos](#demos) · [Run a demo](#run-a-demo) · [Where to go](#where-to-go) ·
