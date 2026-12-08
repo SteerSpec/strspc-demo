@@ -26,14 +26,14 @@ Every demo prints real command output, and its recorded runs are kept in a `runs
 
 ## Run a demo
 
-Requires `strspc` already installed. Each demo lists any other tools it needs. The first run needs network access, because [`strspc` downloads schemas that it then caches](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go).
+Requires `strspc` already installed. Each demo lists any other tools it needs. The first run of a demo needs network access, because [`strspc` downloads schemas that it then caches](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go). The openspec-traceability demo needs it on every run, because `strspc refs` fetches the core rules from GitHub ([log](openspec-traceability/runs/v1.54.0-network-blocked.log)).
 
 ```bash
 bash 60-second/run.sh
 bash openspec-traceability/run.sh
 ```
 
-Every demo lives in its own directory with a `run.sh`, a `README.md` and the logs of recorded runs in `runs/`. The [`demos` workflow](.github/workflows/demos.yml) runs every `*/run.sh` against the latest strspc release on each pull request, on demand and weekly. CI passes its read-only GitHub token to the install step, so the `gh` CLI can download strspc, and to the demo step, where `strspc realm init` uses it, when set, to avoid shared-runner rate limits ([token lookup](https://github.com/SteerSpec/strspc-manager/blob/v1.66.0/src/remote/github.go)); the demo itself needs no API key.
+Every demo lives in its own directory with a `run.sh`, a `README.md` and the logs of recorded runs in `runs/`. The [`demos` workflow](.github/workflows/demos.yml) runs every `*/run.sh` against the latest strspc release on each pull request, on demand and weekly. CI passes its read-only GitHub token to the install step, so the `gh` CLI can download strspc, and to the demo step, where `strspc` uses it, when set, to avoid shared-runner rate limits ([token lookup](https://github.com/SteerSpec/strspc-manager/blob/v1.69.0/src/remote/github.go)); the demo itself needs no API key.
 
 ## Where to go
 
