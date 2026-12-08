@@ -34,7 +34,14 @@ From inside `openspec-traceability/`:
 bash run.sh
 ```
 
-Requires `strspc` on the PATH (the install is not part of the demo), `git`, `perl`, `awk` and `cp`, and network access on every run: `strspc realm init` downloads the core schemas and caches them, and `strspc refs` fetches the core rules the realm depends on from GitHub; with the network blocked, script step 9 fails with RR012 ([log](runs/v1.54.0-network-blocked.log)). The `openspec` CLI is needed only for the optional validation step; without it, script step 15 prints `openspec CLI not installed: validation skipped`. To include the validation, install OpenSpec v2.2.0 yourself and put it on the PATH, for example `npm install --prefix <dir> @fission-ai/openspec@2.2.0`. The script works in a temporary directory that it removes on exit, prints every command with its exit code and elapsed seconds, and prints the total.
+Requires `strspc` on the PATH (the install is not part of the demo), `git`, `perl`, `awk` and `cp`, and network access on every run: `strspc realm init` downloads the core schemas and caches them, and `strspc refs` fetches the core rules the realm depends on from GitHub; with the network blocked, script step 9 fails with RR012 ([log](runs/v1.54.0-network-blocked.log)). The `openspec` CLI is needed only for the optional validation step; without it, script step 15 prints `openspec CLI not installed: validation skipped`. To include the validation, install OpenSpec v2.2.0 yourself and put it on the PATH for the run. For example, with a private npm prefix:
+
+```bash
+npm install --prefix "$HOME/.openspec" @fission-ai/openspec@2.2.0
+PATH="$HOME/.openspec/node_modules/.bin:$PATH" bash openspec-traceability/run.sh
+```
+
+The script works in a temporary directory that it removes on exit, prints every command with its exit code and elapsed seconds, and prints the total.
 
 ## Measured timings
 
