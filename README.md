@@ -22,7 +22,7 @@ Every demo prints real command output, and its recorded runs are kept in a `runs
 ## Demos
 
 - [60-second](60-second/): author a rule, publish it, try to rewrite it, and watch `strspc` reject the edit. Timings (script wall time on one macOS machine; excludes the strspc install and typing), logs and a terminal recording are included.
-- [openspec-traceability](openspec-traceability/): an OpenSpec spec cites a versioned SteerSpec rule, and `strspc refs` and `strspc diff` fail when a rule is cited by no spec, when a spec copies a rule instead of citing it, or when a Published rule is edited. Timings (script wall time on one macOS machine; excludes the strspc install and typing), logs and a terminal recording are included. OpenSpec is optional.
+- [openspec-traceability](openspec-traceability/): an OpenSpec spec cites a SteerSpec rule from a versioned realm, and `strspc refs` and `strspc diff` fail when a rule is cited by no spec, when a spec copies a rule instead of citing it, or when a Published rule is edited. Timings (script wall time on one macOS machine; excludes the strspc install and typing), logs and a terminal recording are included. The `openspec` CLI is needed only for the optional validation step.
 
 ## Run a demo
 
@@ -41,8 +41,10 @@ Every demo lives in its own directory with a `run.sh`, a `README.md` and the log
 | --- | --- |
 | Run the 60-second demo | [60-second demo](60-second/) |
 | Run the OpenSpec traceability tutorial | [openspec-traceability](openspec-traceability/) |
-| Read the measured timings and their limits | [Measured timings](60-second/README.md#measured-timings) |
-| Re-run a demo after a new strspc release | [Re-run on each CLI release](60-second/README.md#re-run-on-each-cli-release) |
+| Read the 60-second demo's measured timings and their limits | [Measured timings](60-second/README.md#measured-timings) |
+| Read the OpenSpec traceability timings and their limits | [Measured timings](openspec-traceability/README.md#measured-timings) |
+| Re-run the 60-second demo after a new strspc release | [Re-run on each CLI release](60-second/README.md#re-run-on-each-cli-release) |
+| Re-run the OpenSpec traceability demo after a new strspc release | [Re-run on each CLI release](openspec-traceability/README.md#re-run-on-each-cli-release) |
 | Report a vulnerability | [Security](#security) |
 
 ## Governance

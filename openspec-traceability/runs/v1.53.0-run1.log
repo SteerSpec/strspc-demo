@@ -1,4 +1,4 @@
-strspc 1.53.0 - OpenSpec traceability demo
+strspc 1.54.0 - OpenSpec traceability demo
 
 [1] Create a git repo
 $ git init -q -b main 
@@ -15,7 +15,7 @@ Next steps:
   3. Reference from config: source: ./rules/ in .strspc/config.yaml
 
 Reference: https://github.com/SteerSpec/strspc-CLI#readme
-    (exit 0, 0.38s)
+    (exit 0, 0.45s)
 
 [3] Add the BRAKE entity
 $ strspc realm add BRAKE --title Brake\ controller --dir rules 
@@ -75,17 +75,17 @@ $ strspc refs openspec --strict
 
 2 error(s), 0 warning(s)
 Error: refs found 2 error(s)
-    (exit 1, 1.64s)
+    (exit 1, 1.50s)
     expected finding RF001: cited rule BRAKE-099 seen
 
 [10] Check citations, excluding the OpenSpec archive
 $ strspc refs openspec --strict --exclude openspec/changes/archive/\*\* 
 No errors or warnings found
-    (exit 0, 0.08s)
+    (exit 0, 0.07s)
 
 [11] Commit the published rules and specs
 $ sh -c git\ add\ -A\ \&\&\ git\ commit\ -qm\ \"publish\ BRAKE\ rules\ and\ specs\" 
-    (exit 0, 0.06s)
+    (exit 0, 0.05s)
 
 [12] Remove the citation of BRAKE-002 from the spec; no spec cites the rule (must be rejected)
 $ sh -c cp\ \"\$FIX/uncited/brake-fault-spec.md\"\ openspec/specs/brake-fault/spec.md\ \&\&\ strspc\ refs\ openspec\ --strict\ --exclude\ \"openspec/changes/archive/\*\*\" 
@@ -93,7 +93,7 @@ $ sh -c cp\ \"\$FIX/uncited/brake-fault-spec.md\"\ openspec/specs/brake-fault/sp
 
 1 error(s), 0 warning(s)
 Error: refs found 1 error(s)
-    (exit 1, 0.09s)
+    (exit 1, 0.07s)
     expected finding RF008 seen
 
 [13] Add a spec that copies the BRAKE-001 body instead of citing it (must be rejected)
@@ -102,7 +102,7 @@ $ sh -c mkdir\ -p\ openspec/specs/copied\ \&\&\ cp\ \"\$FIX/copied/spec.md\"\ op
 
 1 error(s), 0 warning(s)
 Error: refs found 1 error(s)
-    (exit 1, 0.09s)
+    (exit 1, 0.08s)
     expected finding RF007 seen
 
 [14] Rewrite the body of Published rule BRAKE-001 and check it against the base commit (must be rejected)
@@ -110,18 +110,19 @@ $ sh -c perl\ -pi\ -e\ \"s/within\ 150\ ms\ of\ a\ brake\ request/within\ 500\ m
 [error] RD002: rule body is immutable in state "P": supersede the rule to change its body (rules/BRAKE.json: BRAKE/BRAKE-001)
 [error] RD007: rule_set.version must be a valid semver and strictly higher than "0.3.0", got "0.3.0" (rules/BRAKE.json: BRAKE/rule_set.version)
 [error] RD009: rule_set.timestamp must be updated (rules/BRAKE.json: BRAKE/rule_set.timestamp)
-[error] RD008: rule_set.hash mismatch: computed "blake3:eee33846f61bc8aec961e3bb9f641360c21216e3ac41b1d7da84ff8040d21567", file has "blake3:01b4c5595d5029fb2885c3098e34ec9bb04b251e2a34e9b23556c9e7df087367" (rules/BRAKE.json: BRAKE/rule_set.hash)
+[error] RD008: rule_set.hash mismatch: computed "blake3:9aaaf084d89eb562fc53944e9c948006067a6601fee83f52406d1a09cbc8c7d7", file has "blake3:fb63f12a1d8f6f55682fa8556f026e4d38e51ddf29ac120cd2cc2561098fafb4" (rules/BRAKE.json: BRAKE/rule_set.hash)
 
 4 error(s), 0 warning(s)
 Error: diff found 4 error(s)
-    (exit 1, 0.09s)
+    (exit 1, 0.08s)
     expected finding RD002 seen
 
 [15] Validate the specs with OpenSpec, when installed
 $ validate_openspec 
+2.2.0
 ✓ spec/brake-fault
 ✓ spec/brake-request
 Totals: 2 passed, 0 failed (2 items)
-    (exit 0, 0.17s)
+    (exit 0, 0.24s)
 
-All 15 steps behaved as expected. Total: 2.88s (excludes the strspc install)
+All 15 steps behaved as expected. Total: 2.83s (excludes the strspc install)

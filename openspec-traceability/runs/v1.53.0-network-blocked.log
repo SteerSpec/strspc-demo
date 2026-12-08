@@ -1,0 +1,77 @@
+strspc 1.54.0 - OpenSpec traceability demo
+
+[1] Create a git repo
+$ git init -q -b main 
+    (exit 0, 0.02s)
+
+[2] Create a realm
+$ strspc realm init --id com.acmebrakes.demo --title ACME\ Brakes\ demo\ realm --dir rules 
+warning: couldn't resolve the latest dev.steerspec.core release (Get "https://api.github.com/repos/SteerSpec/strspc-rules/releases/latest": proxyconnect tcp: dial tcp 127.0.0.1:9: connect: connection refused); using cached 1.30.0, the newest release in the schema cache (pass --core-version to pin one)
+Initialized Realm "com.acmebrakes.demo" in rules
+  Depends on dev.steerspec.core 1.30.0, whose schemas are in _schema/ (RLM-031)
+
+Next steps:
+  1. Add entities: strspc realm add MYENTITY --title "My Entity"
+  2. Validate: strspc realm validate
+  3. Reference from config: source: ./rules/ in .strspc/config.yaml
+
+Reference: https://github.com/SteerSpec/strspc-CLI#readme
+    (exit 0, 0.02s)
+
+[3] Add the BRAKE entity
+$ strspc realm add BRAKE --title Brake\ controller --dir rules 
+Created entity "BRAKE" (Brake controller) in rules/BRAKE.json
+
+Next steps:
+  1. Add rules: strspc rule add BRAKE --body "..." --added-by "github:<login>"
+  2. Validate: strspc realm validate
+    (exit 0, 0.02s)
+
+[4] Add rule BRAKE-001
+$ strspc rule add BRAKE --body The\ brake\ controller\ MUST\ apply\ the\ brakes\ within\ 150\ ms\ of\ a\ brake\ request. --added-by github:demo --dir rules 
+Added rule BRAKE-001 (Draft, revision 0)
+  Entity version: 0.1.0 → 0.1.1
+
+Next steps:
+  1. Publish it once its text is final: strspc rule promote BRAKE-001
+    (exit 0, 0.02s)
+
+[5] Add rule BRAKE-002
+$ strspc rule add BRAKE --body The\ brake\ controller\ MUST\ report\ a\ fault\ when\ a\ wheel-speed\ sensor\ signal\ is\ lost. --added-by github:demo --dir rules 
+Added rule BRAKE-002 (Draft, revision 0)
+  Entity version: 0.1.1 → 0.1.2
+
+Next steps:
+  1. Publish it once its text is final: strspc rule promote BRAKE-002
+    (exit 0, 0.02s)
+
+[6] Publish BRAKE-001
+$ strspc rule promote BRAKE-001 --dir rules 
+Promoted rule BRAKE-001: Draft → Published
+  Entity version: 0.1.2 → 0.2.0
+
+Next steps:
+  1. Commit the change: git add rules && git commit -m 'Publish BRAKE-001'
+  2. After the next edit, see the Published rule protected: strspc diff rules --base HEAD
+    (exit 0, 0.02s)
+
+[7] Publish BRAKE-002
+$ strspc rule promote BRAKE-002 --dir rules 
+Promoted rule BRAKE-002: Draft → Published
+  Entity version: 0.2.0 → 0.3.0
+
+Next steps:
+  1. Commit the change: git add rules && git commit -m 'Publish BRAKE-002'
+  2. After the next edit, see the Published rule protected: strspc diff rules --base HEAD
+    (exit 0, 0.02s)
+
+[8] Copy the OpenSpec project and configure strspc refs
+$ setup_project 
+    (exit 0, 0.01s)
+
+[9] Check citations: the archived change cites BRAKE-099, which does not exist (must be rejected)
+$ strspc refs openspec --strict 
+[error] RR012: dependency "dev.steerspec.core": fetching github://SteerSpec/strspc-rules@v1.30.0/rules/core: remote: Get "https://api.github.com/repos/SteerSpec/strspc-rules/tarball/v1.30.0": proxyconnect tcp: dial tcp 127.0.0.1:9: connect: connection refused (github://SteerSpec/strspc-rules@v1.30.0/rules/core)
+Error: rule resolution failed with 1 error(s)
+    (exit 2, 0.04s)
+DEMO FAILED: output of step 9 did not include RF001: cited rule BRAKE-099

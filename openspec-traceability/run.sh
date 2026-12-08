@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # OpenSpec traceability demo: OpenSpec specs cite versioned SteerSpec rules, and strspc fails when a rule is cited by no spec, when a spec copies a rule instead of citing it, and when a Published rule is edited.
 # Needs: strspc already installed (the install is not part of the demo), git, perl, awk, cp, and network access the first time. OpenSpec is optional: when `openspec` is on the PATH the script also runs `openspec validate --strict --all` on the fixtures. Fictional ACME names only.
-# strspc realm init caches the schemas it downloads from GitHub; later runs also work offline. Times are script wall time (strspc, git, cp, perl and the timer): no strspc install, no human typing or command discovery.
+# strspc realm init caches the schemas it downloads from GitHub. Times are script wall time (strspc, git, cp, perl, OpenSpec when present, and the timer): no strspc install, no human typing or command discovery.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -72,9 +72,10 @@ setup_project() {
 
 validate_openspec() {
   if command -v openspec >/dev/null 2>&1; then
+    OPENSPEC_TELEMETRY=0 openspec --version
     OPENSPEC_TELEMETRY=0 openspec validate --strict --all
   else
-    echo "openspec CLI not installed: validation skipped (validated with OpenSpec v2.2.0)"
+    echo "openspec CLI not installed: validation skipped"
   fi
 }
 
