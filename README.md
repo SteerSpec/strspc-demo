@@ -26,7 +26,7 @@ Every demo prints real command output, and its recorded runs are kept in a `runs
 
 ## Run a demo
 
-Requires `strspc` already installed. Each demo lists any other tools it needs. The first run of a demo needs network access, because [`strspc` downloads schemas that it then caches](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go). The openspec-traceability demo needs it on every run, because `strspc refs` fetches the core rules from GitHub ([log](openspec-traceability/runs/v1.54.0-network-blocked.log)).
+Requires `strspc` already installed. Each demo lists any other tools it needs. The first run of a demo needs network access, because [`strspc` downloads schemas that it then caches](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go). The openspec-traceability demo needs it on every run, because `strspc refs` fetches the core rules from GitHub ([log](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-network-blocked.log)).
 
 ```bash
 bash 60-second/run.sh

@@ -12,9 +12,9 @@ All names are fictional: a realm `com.acmebrakes.demo` for an invented ACME brak
 4. Remove the citation of `BRAKE-002` from the brake-fault spec (script step 12). `strspc refs` fails with RF008: `BRAKE-002` is cited by no file of the coverage set.
 5. Add a spec that restates the body of `BRAKE-001` instead of citing it (script step 13). `strspc refs` fails with RF007.
 6. Rewrite the body of the Published rule `BRAKE-001` (script step 14) and run `strspc diff rules/BRAKE.json --base HEAD`. It fails with RD002 (the body of a Published rule is immutable), together with three bookkeeping errors (RD007, RD009, RD008) because the hand edit did not update the version, timestamp or hash.
-7. If `openspec` is on the PATH, run `openspec validate --strict --all` on the copied project (script step 15). The specs pass `openspec validate --strict --all` with OpenSpec v2.2.0 ([run log](runs/v1.54.0-run1.log)).
+7. If `openspec` is on the PATH, run `openspec validate --strict --all` on the copied project (script step 15). The specs pass `openspec validate --strict --all` with OpenSpec v2.2.0 ([run log](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-run1.log)).
 
-The [script](run.sh) exits 0 only if all 15 steps behave as expected, including the four that must be rejected, each checked for its diagnostic code. The RF codes are listed in the [`strspc` validation reference](https://github.com/SteerSpec/strspc-CLI/blob/v1.54.0/docs/validate.md#validate-rule-citations) and the RD codes in the [strspc-manager diagnostic codes](https://github.com/SteerSpec/strspc-manager/blob/v1.69.0/docs/diagnostic-codes.json).
+The [script](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/run.sh) exits 0 only if all 15 steps behave as expected, including the four that must be rejected, each checked for its diagnostic code. The RF codes are listed in the [`strspc` validation reference](https://github.com/SteerSpec/strspc-CLI/blob/v1.54.0/docs/validate.md#validate-rule-citations) and the RD codes in the [strspc-manager diagnostic codes](https://github.com/SteerSpec/strspc-manager/blob/v1.69.0/docs/diagnostic-codes.json).
 
 ## What it does not show
 
@@ -34,7 +34,7 @@ From inside `openspec-traceability/`:
 bash run.sh
 ```
 
-Requires `strspc` on the PATH (the install is not part of the demo), `git`, `perl`, `awk` and `cp`, and network access on every run: `strspc realm init` downloads the core schemas and caches them, and `strspc refs` fetches the core rules the realm depends on from GitHub; with the network blocked, script step 9 fails with RR012 ([log](runs/v1.54.0-network-blocked.log)). The `openspec` CLI is needed only for the optional validation step; without it, script step 15 prints `openspec CLI not installed: validation skipped`. To include the validation, install OpenSpec v2.2.0 yourself and put it on the PATH for the run. For example, with a private npm prefix:
+Requires `strspc` on the PATH (the install is not part of the demo), `git`, `perl`, `awk` and `cp`, and network access on every run: `strspc realm init` downloads the core schemas and caches them, and `strspc refs` fetches the core rules the realm depends on from GitHub; with the network blocked, script step 9 fails with RR012 ([log](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-network-blocked.log)). The `openspec` CLI is needed only for the optional validation step; without it, script step 15 prints `openspec CLI not installed: validation skipped`. To include the validation, install OpenSpec v2.2.0 yourself and put it on the PATH for the run. For example, with a private npm prefix:
 
 ```bash
 npm install --prefix "$HOME/.openspec" @fission-ai/openspec@2.2.0
@@ -45,15 +45,15 @@ The script works in a temporary directory that it removes on exit, prints every 
 
 ## Measured timings
 
-Scenario: strspc [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) installed on macOS on Apple silicon, `bash openspec-traceability/run.sh`, three runs back to back with the network available. Runs 1 and 2 had OpenSpec v2.2.0 on the PATH (script step 15 printed `openspec --version` and ran `openspec validate --strict --all`: 0.24 s in run 1 and 0.17 s in run 2); run 3 did not (step 15 was skipped, as in CI). The schema cache already held releases from earlier runs on this machine, so run 1 is not a cold-cache measurement. The recorded run is [`openspec-traceability.cast`](openspec-traceability.cast), made with OpenSpec on the PATH.
+Scenario: strspc [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) installed on macOS on Apple silicon, `bash openspec-traceability/run.sh`, three runs back to back with the network available. Runs 1 and 2 had OpenSpec v2.2.0 on the PATH (script step 15 printed `openspec --version` and ran `openspec validate --strict --all`: 0.24 s in run 1 and 0.17 s in run 2); run 3 did not (script step 15 was skipped, as in CI). The schema cache already held releases from earlier runs on this machine, so run 1 is not a cold-cache measurement. The recorded run is [`openspec-traceability.cast`](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/openspec-traceability.cast), made with OpenSpec on the PATH.
 
 | Run | strspc | OpenSpec | Total reported by the script | Log |
 | --- | --- | --- | --- | --- |
-| 1 | [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) | v2.2.0 | 2.83 s | [run1](runs/v1.54.0-run1.log) |
-| 2 | [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) | v2.2.0 | 1.86 s | [run2](runs/v1.54.0-run2.log) |
-| 3 | [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) | not installed | 1.71 s | [run3](runs/v1.54.0-run3-no-openspec.log) |
+| 1 | [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) | v2.2.0 | 2.83 s | [run1](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-run1.log) |
+| 2 | [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) | v2.2.0 | 1.86 s | [run2](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-run2.log) |
+| 3 | [v1.54.0](https://github.com/SteerSpec/strspc-CLI/releases/tag/v1.54.0) | not installed | 1.71 s | [run3](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-run3-no-openspec.log) |
 
-All runs exited 0. The slowest single step was the first `strspc refs` (script step 9): 1.50 s, 0.88 s and 0.90 s in runs 1 to 3, against about 0.1 s for the later `refs` calls. With the network blocked (an unreachable proxy, [log](runs/v1.54.0-network-blocked.log)), that step fails with RR012 because `strspc` cannot fetch the realm's `dev.steerspec.core` dependency from GitHub, so this demo needs network access on every run, not only the first. That blocked run is not a passing run and is not in the table. The recording is a separate run right after the table runs (total 1.74 s).
+All runs exited 0. The slowest single step was the first `strspc refs` (script step 9): 1.50 s, 0.88 s and 0.90 s in runs 1 to 3, against about 0.1 s for the later `refs` calls. With the network blocked (an unreachable proxy, [log](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-network-blocked.log)), that step fails with RR012 because `strspc` cannot fetch the realm's `dev.steerspec.core` dependency from GitHub, so this demo needs network access on every run, not only the first. That blocked run is not a passing run and is not in the table. The recording is a separate run right after the table runs (total 1.74 s).
 
 These figures are script wall time only (strspc, git, perl, cp, OpenSpec when present, and the timer). They exclude the human's time: typing, writing the specs and finding these commands. One machine and one scenario were measured; other machines, networks and cold caches may differ.
 
