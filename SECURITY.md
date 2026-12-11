@@ -5,7 +5,7 @@ This repository follows the SteerSpec organization's
 
 ## Supported versions
 
-`strspc-demo` has no release yet. Once it has, only the latest release of a given major line receives security fixes.
+Only the latest release of a given major line receives security fixes, as the organization policy states.
 
 ## Reporting a vulnerability
 
@@ -23,8 +23,8 @@ We aim to acknowledge a report within five working days, as the organization pol
 
 ## Scope
 
-The demo scripts run `strspc` and standard shell tools (`git`, `sed`, `perl`, `awk`) in a temporary directory,
-and the `demos` workflow installs `strspc` from a GitHub release after a checksum check. Findings that are
+The demo scripts run `strspc` and standard shell tools (`git`, `sed`, `perl`, `awk`, `cp`) in a temporary directory,
+and the `demos` workflow installs `strspc` from a GitHub release after a checksum check. The optional OpenSpec validation runs the `openspec` CLI only when it is already on the PATH; the tutorial README shows how to install it with npm, and neither the scripts nor the `demos` workflow install it. Findings that are
 especially relevant include:
 
 - A demo script or workflow step that writes outside its temporary directory

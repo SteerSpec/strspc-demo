@@ -9,7 +9,7 @@ A scripted walk-through of one rule being enforced with the `strspc` CLI. Every 
 3. Rewrite the Published rule body.
 4. Run `strspc diff DEMO.json --base HEAD`. The CLI exits 1 and reports `RD002: rule body is immutable in state "P": supersede the rule to change its body`, together with three bookkeeping errors (RD007, RD009, RD008), because the hand edit did not update the version, timestamp or hash ([a run log](https://github.com/SteerSpec/strspc-demo/blob/v0.1.0/60-second/runs/v1.52.0-run2.log)).
 
-The [script](run.sh) exits 0 only if all nine steps behave as expected, including the rejection in the last step. A passing run therefore shows the enforcement happened.
+The [script](run.sh) exits 0 only if all nine steps behave as expected, including the rejection in the last step. A passing run therefore shows the enforcement happened. It does not show that code meets a rule. What SteerSpec does not claim is listed at [steerspec.dev/not-claimed](https://steerspec.dev/not-claimed/).
 
 ## Run it
 

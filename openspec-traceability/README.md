@@ -18,7 +18,7 @@ The [script](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-trace
 
 ## What it does not show
 
-It does not check that the code meets a rule. It checks the links between rules and specs: that each cited rule exists, that no rule is left uncited and that no spec copies a rule body. It makes no statement about a standard or a certification, and the rule texts are invented examples, not real brake requirements.
+It does not check that the code meets a rule. It checks the links between rules and specs: that each cited rule exists, that no rule is left uncited and that no spec copies a rule body. It makes no statement about a standard or a certification, and the rule texts are invented examples, not real brake requirements. What SteerSpec does not claim is listed at [steerspec.dev/not-claimed](https://steerspec.dev/not-claimed/).
 
 ## Run it
 
