@@ -24,6 +24,8 @@ Every demo prints real command output, and its recorded runs are kept in a `runs
 - [60-second](60-second/): author a rule, publish it, try to rewrite it, and watch `strspc` reject the edit. Timings (script wall time on one macOS machine; excludes the strspc install and typing), logs and a terminal recording are included.
 - [openspec-traceability](openspec-traceability/): an OpenSpec spec cites a SteerSpec rule from a versioned realm, and `strspc refs` and `strspc diff` fail when a rule is cited by no spec, when a spec copies a rule instead of citing it, or when a Published rule is edited. Timings (script wall time on one macOS machine; excludes the strspc install and typing), logs and a terminal recording are included. The `openspec` CLI is needed only for the optional validation step.
 
+What SteerSpec does not claim is listed at [steerspec.dev/not-claimed](https://steerspec.dev/not-claimed/).
+
 ## Run a demo
 
 Requires `strspc` already installed. Each demo lists any other tools it needs. The first run of a demo needs network access, because [`strspc` downloads schemas that it then caches](https://github.com/SteerSpec/strspc-CLI/blob/v1.52.0/src/cmd/realm_init.go). The openspec-traceability demo needs it on every run, because `strspc refs` fetches the core rules from GitHub ([log](https://github.com/SteerSpec/strspc-demo/blob/v0.2.0/openspec-traceability/runs/v1.54.0-network-blocked.log)).
